@@ -5,6 +5,10 @@
 
   api.register('void', {
     name: 'Void Starfield',
+    post: () => [
+      api.post.vignette({ strength: 0.42, softness: 0.6 }),
+      api.post.grain({ amount: 0.03 }),
+    ],
     build(ctx) {
       const { palette, accent, locked } = ctx;
       const stage = api.stage(ctx, {

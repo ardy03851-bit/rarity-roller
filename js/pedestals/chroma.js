@@ -5,6 +5,10 @@
 
   api.register('chroma', {
     name: 'Chromatic Spectrum',
+    post: () => [
+      api.post.bloom({ strength: 0.2, threshold: 0.6, radius: 0.007 }),
+      api.post.chromatic({ amount: 0.001 }),
+    ],
     build(ctx) {
       const { THREE, palette, accent, locked } = ctx;
       const stage = api.stage(ctx, { lights: { rim: 12, fill: 0.8 } });

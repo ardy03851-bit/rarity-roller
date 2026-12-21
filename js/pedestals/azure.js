@@ -5,6 +5,7 @@
 
   api.register('azure', {
     name: 'Glacial Azure',
+    post: () => [api.post.bloom({ strength: 0.2, threshold: 0.62, radius: 0.007 })],
     build(ctx) {
       const { palette, accent, locked } = ctx;
       const stage = api.stage(ctx, { lights: { rim: 12, fill: 0.65 } });

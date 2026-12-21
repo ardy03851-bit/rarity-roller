@@ -5,6 +5,7 @@
 
   api.register('ember', {
     name: 'Molten Ember',
+    post: () => [api.post.bloom({ strength: 0.26, threshold: 0.6, radius: 0.008 })],
     build(ctx) {
       const { THREE, palette, accent, locked } = ctx;
       const stage = api.stage(ctx, {

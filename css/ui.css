@@ -344,8 +344,9 @@
 }
 
 .pedestal-wrap canvas {
-  /* the 3D scene is rendered small on purpose — keep it crunchy */
-  image-rendering: pixelated;
+  /* smooth by default — the engine renders at native resolution.
+     A design may opt into pixelated upscaling explicitly. */
+  image-rendering: auto;
 }
 
 .style-info { min-width: 0; }
