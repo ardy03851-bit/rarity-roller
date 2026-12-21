@@ -5,6 +5,10 @@
 
   api.register('prism', {
     name: 'Prismatic Cut',
+    post: () => [
+      api.post.bloom({ strength: 0.18, threshold: 0.62, radius: 0.007 }),
+      api.post.chromatic({ amount: 0.0012 }),
+    ],
     build(ctx) {
       const { THREE, palette, accent, locked } = ctx;
       const stage = api.stage(ctx, { angle: -0.42, lights: { rim: 10, fill: 0.7 } });

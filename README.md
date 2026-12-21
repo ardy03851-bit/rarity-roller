@@ -35,8 +35,9 @@ js/
   storage.js             durable save system (localStorage + IndexedDB mirror)
   changelog.js           changelog data + rarity-aware text renderer
   styles.js              button styles: unlocks, silhouettes + the 2D pedestal fallback
-  pedestal-engine.js     rich shared WebGL engine: renderer, geometry, materials,
-                         shaders, lights, textures, FX, motion and interaction
+  pedestal-engine.js     rich shared WebGL engine: native-resolution smooth
+                         rendering, optional post FX, geometry, materials,
+                         environments, lights, textures, FX and motion
   pedestals/             one editable child script per 3D pedestal:
                          classic, ember, verdant, azure, prism, void, aurum, chroma
   pedestals/README.md    child-script API + template
@@ -55,7 +56,23 @@ The 24 shipped rarities: Common, Uncommon, Frostborn, Rare, Corrupted, Epic, Anc
 
 ## Adding a button style
 
-Button styles live in one list in [`js/styles.js`](js/styles.js): `id`, `name`, short description, a 3-color pixel palette for the pedestal, an `accent` for the roll button, a `btn` silhouette (`circle`, `circle-double`, `squircle`, `square`, `circle-dashed`, `circle-thick`, `circle-prism`), and an `unlock`/`progress` pair checked against the save after every roll. Paste a new block into `RR_STYLES`, reload — the shop, unlock toast and button silhouette pick it up automatically.
+Button styles live in one list in [`js/styles.js`](js/styles.js): `id`, `name`, short description, a 3-color palette for the pedestal, an `accent` for the roll button, a `btn` silhouette (`circle`, `circle-double`, `squircle`, `square`, `circle-dashed`, `circle-thick`, `circle-prism`), and an `unlock`/`progress` pair checked against the save after every roll. Paste a new block into `RR_STYLES`, reload — the shop, unlock toast and button silhouette pick it up automatically.
+
+## 3D engine and optional pixel effects
+
+`js/pedestal-engine.js` is a reusable Three.js engine, and every style has its
+own child script under `js/pedestals/`. The default renderer is smooth and
+antialiased at the canvas's native device-pixel size, with linear-filtered
+textures, generated studio reflections and ACES tone mapping. Pixelation is
+never forced. A design can opt in with `render: { pixelate: { size, levels,
+dither } }`, `post: () => [api.post.pixelate(...)]`, or the lower-level
+`standardButton({ pixelate: true })`; `pixelatedUpscale: true` additionally
+switches the canvas to nearest-neighbour upscaling.
+
+Child scripts can use as much or as little of the engine as they need:
+`geometry`, `materials`, `texture`, `lights`, `fx`, `post`, `motion`,
+environments, and raw `THREE`. See [`js/pedestals/README.md`](js/pedestals/README.md)
+for the full helper map, render options and a copy-paste template.
 
 ## Changelog format
 

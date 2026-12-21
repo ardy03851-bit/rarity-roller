@@ -5,6 +5,7 @@
 
   api.register('verdant', {
     name: 'Verdant Glass',
+    post: () => [api.post.colorGrade({ saturation: 1.08, contrast: 1.03 })],
     build(ctx) {
       const { palette, accent, locked } = ctx;
       const stage = api.stage(ctx, { lights: { rim: 8, fill: 0.5 } });

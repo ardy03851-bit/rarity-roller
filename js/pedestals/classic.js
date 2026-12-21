@@ -5,6 +5,7 @@
 
   api.register('classic', {
     name: 'Brushed Silver',
+    post: () => [api.post.vignette({ strength: 0.16, softness: 0.68 })],
     build(ctx) {
       const { palette, accent, locked } = ctx;
       const stage = api.stage(ctx, { pedestal: { edgeOpacity: 0.12 } });

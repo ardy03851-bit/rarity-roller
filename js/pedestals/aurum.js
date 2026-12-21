@@ -5,6 +5,7 @@
 
   api.register('aurum', {
     name: 'Aurum Sunburst',
+    post: () => [api.post.bloom({ strength: 0.22, threshold: 0.6, radius: 0.007 })],
     build(ctx) {
       const { palette, accent, locked } = ctx;
       const stage = api.stage(ctx, {

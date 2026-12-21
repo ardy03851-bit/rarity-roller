@@ -261,7 +261,15 @@
       canvas.style.height = `${SIZE}px`;
       ped.appendChild(canvas);
       item.appendChild(ped);
-      const handle = use3D ? window.RRPedestal3D.mount(canvas, st, !unlocked) : null;
+      let handle = null;
+      if (use3D) {
+        try {
+          handle = window.RRPedestal3D.mount(canvas, st, !unlocked);
+        } catch (err) {
+          console.error('[shop] 3D mount failed; using the 2D renderer.', err);
+          handle = null;
+        }
+      }
       shopCanvases.push({ canvas, style: st, locked: !unlocked, dpr, handle });
 
       const info = document.createElement('div');
@@ -313,7 +321,15 @@
       }
       const t = ts / 1000;
       for (const c of shopCanvases) {
-        if (c.handle && c.handle.frame(t) !== false) continue;
+        if (c.handle) {
+          try {
+            if (c.handle.frame(t) !== false) continue;
+          } catch (err) {
+            console.error('[shop] 3D frame failed; switching this pedestal to 2D.', err);
+            try { c.handle.destroy(); } catch { /* ignore */ }
+            c.handle = null;
+          }
+        }
         const ctx = c.canvas.getContext('2d');
         ctx.setTransform(c.dpr, 0, 0, c.dpr, 0, 0);
         window.RRPedestal.drawPedestal(ctx, 210, c.style.palette, t, c.locked, c.style.accent, c.style.btn);
