@@ -343,6 +343,11 @@
   place-items: center;
 }
 
+.pedestal-wrap canvas {
+  /* the 3D scene is rendered small on purpose — keep it crunchy */
+  image-rendering: pixelated;
+}
+
 .style-info { min-width: 0; }
 
 .style-info h3 {
