@@ -233,8 +233,13 @@
 
   function renderShop() {
     const s = window.RRStorage.current;
+    /* tear down the previous 3D scenes before rebuilding the list */
+    for (const c of shopCanvases) if (c.handle) c.handle.destroy();
     els.stylesList.replaceChildren();
     shopCanvases = [];
+
+    /* real WebGL 3D when we can get it; the canvas pedestal is the fallback */
+    const use3D = !!(window.RRPedestal3D && window.RRPedestal3D.available());
 
     for (const st of RR_STYLES) {
       const unlocked = s.unlockedStyles.includes(st.id);
@@ -256,7 +261,8 @@
       canvas.style.height = `${SIZE}px`;
       ped.appendChild(canvas);
       item.appendChild(ped);
-      shopCanvases.push({ canvas, style: st, locked: !unlocked, dpr });
+      const handle = use3D ? window.RRPedestal3D.mount(canvas, st, !unlocked) : null;
+      shopCanvases.push({ canvas, style: st, locked: !unlocked, dpr, handle });
 
       const info = document.createElement('div');
       info.className = 'style-info';
@@ -307,6 +313,7 @@
       }
       const t = ts / 1000;
       for (const c of shopCanvases) {
+        if (c.handle && c.handle.frame(t) !== false) continue;
         const ctx = c.canvas.getContext('2d');
         ctx.setTransform(c.dpr, 0, 0, c.dpr, 0, 0);
         window.RRPedestal.drawPedestal(ctx, 210, c.style.palette, t, c.locked, c.style.accent, c.style.btn);
