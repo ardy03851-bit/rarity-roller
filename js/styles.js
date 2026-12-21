@@ -1,5 +1,6 @@
 /* ============================================================
-   BUTTON STYLES — config, unlocks and the 3D pedestal shop.
+   BUTTON STYLES — config, unlocks and the 2D fallback renderer.
+   The real 3D shop lives in pedestal-engine.js + pedestals/<id>.js.
    Each style: a palette (pedestal pixels), an accent (roll
    button ring/border), and an unlock condition checked against
    the save. Adding a style = adding one block here.

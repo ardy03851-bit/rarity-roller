@@ -14,7 +14,7 @@ Play the [GitHub Pages build](https://ardy03851-bit.github.io/rarity-roller/).
 - **Animated gradient text** — the signature look, also used inside the changelog, where rarity names carry their in-game animations
 - **Durable saves** — checksum-signed to localStorage, mirrored to IndexedDB, auto-healing, plus a storage-persistence request so the browser avoids evicting your collection
 - **Slide-out tab menu** — Roll / Inventory / Changelog, one tap away from the arrow on the right edge
-- **Real 3D style shop** — each pedestal is a genuine WebGL/Three.js render with perspective, lit faces and a pixel-cell texture, rendered tiny and nearest-neighbour upscaled for a crisp pixel-art finish; drag a box to spin it (2D canvas fallback when WebGL is unavailable)
+- **Real 3D style shop** — a rich Three.js engine renders each pedestal with perspective, beveled geometry, physical materials, procedural pixel shaders, glows and particles; one child script per style makes every button easy to redesign. Drag a box to spin it (2D canvas fallback when WebGL is unavailable)
 - **Image layer support** — rarities can define images for art, page backdrop, icon, or text fill
 - **iPad first** — safe-area aware, big touch targets, both orientations, no hover dependence, reduced-motion support
 
@@ -35,7 +35,11 @@ js/
   storage.js             durable save system (localStorage + IndexedDB mirror)
   changelog.js           changelog data + rarity-aware text renderer
   styles.js              button styles: unlocks, silhouettes + the 2D pedestal fallback
-  pedestal3d.js          real WebGL 3D pedestal renderer (Three.js, shared context)
+  pedestal-engine.js     rich shared WebGL engine: renderer, geometry, materials,
+                         shaders, lights, textures, FX, motion and interaction
+  pedestals/             one editable child script per 3D pedestal:
+                         classic, ember, verdant, azure, prism, void, aurum, chroma
+  pedestals/README.md    child-script API + template
   vendor/html2canvas.min.js  voxel tab snapshots
   vendor/three.min.js    pinned Three.js r158 for the 3D shop
   app.js                 game loop, ticker, tabs, inventory, styles shop
